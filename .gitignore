@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+.DS_Store
+.env
+# Model binaries stay local; never commit uploaded ONNX files.
+*.[oO][nN][nN][xX]
+!models/.gitkeep
+sample
+node_modules/
+.svelte-kit/
+build/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.pt
+*.zip

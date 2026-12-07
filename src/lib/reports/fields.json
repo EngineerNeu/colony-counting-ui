@@ -1,0 +1,674 @@
+{
+  "institution": {
+    "title": "医療機関・依頼情報",
+    "fields": [
+      {
+        "key": "hospital",
+        "label": "病院名（架空）",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "laboratory",
+        "label": "検査部門名",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "department",
+        "label": "診療科",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "physician",
+        "label": "依頼医（担当医）",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "requestId",
+        "label": "検査依頼番号",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "reportId",
+        "label": "報告書番号",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "requestedAt",
+        "label": "依頼日時",
+        "type": "datetime-local",
+        "maxLength": 120
+      },
+      {
+        "key": "reportedAt",
+        "label": "報告日時",
+        "type": "datetime-local",
+        "maxLength": 120
+      },
+      {
+        "key": "priority",
+        "label": "優先区分",
+        "type": "select",
+        "options": [
+          "通常",
+          "至急"
+        ],
+        "maxLength": 120
+      }
+    ]
+  },
+  "patient": {
+    "title": "患者情報（架空のみ）",
+    "fields": [
+      {
+        "key": "patientId",
+        "label": "患者ID",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "name",
+        "label": "氏名（架空）",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "birthDate",
+        "label": "生年月日",
+        "type": "date",
+        "maxLength": 120
+      },
+      {
+        "key": "age",
+        "label": "年齢",
+        "type": "number",
+        "min": 0,
+        "max": 150,
+        "maxLength": 120
+      },
+      {
+        "key": "sex",
+        "label": "性別",
+        "type": "select",
+        "options": [
+          "未回答",
+          "不明",
+          "女性",
+          "男性",
+          "その他"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "encounter",
+        "label": "入院・外来",
+        "type": "select",
+        "options": [
+          "未入力",
+          "入院",
+          "外来"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "ward",
+        "label": "病棟",
+        "type": "text",
+        "maxLength": 120
+      }
+    ]
+  },
+  "specimen": {
+    "title": "検体情報",
+    "fields": [
+      {
+        "key": "specimenId",
+        "label": "検体ID",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "kind",
+        "label": "検体種別",
+        "type": "select",
+        "options": [
+          "未入力",
+          "尿",
+          "喀痰",
+          "血液",
+          "便",
+          "創部",
+          "その他"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "site",
+        "label": "採取部位",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "method",
+        "label": "採取方法",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "collectedAt",
+        "label": "採取日時",
+        "type": "datetime-local",
+        "maxLength": 120
+      },
+      {
+        "key": "receivedAt",
+        "label": "検体受付日時",
+        "type": "datetime-local",
+        "maxLength": 120
+      },
+      {
+        "key": "condition",
+        "label": "検体状態",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "comment",
+        "label": "依頼時コメント",
+        "type": "textarea",
+        "maxLength": 2000
+      }
+    ]
+  },
+  "culture": {
+    "title": "培養条件",
+    "fields": [
+      {
+        "key": "cultureId",
+        "label": "培養条件ID",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "medium",
+        "label": "培地",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "startedAt",
+        "label": "培養開始日時",
+        "type": "datetime-local",
+        "maxLength": 120
+      },
+      {
+        "key": "endedAt",
+        "label": "培養終了日時",
+        "type": "datetime-local",
+        "maxLength": 120
+      },
+      {
+        "key": "temperature",
+        "label": "培養温度（℃）",
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "maxLength": 120
+      },
+      {
+        "key": "atmosphere",
+        "label": "雰囲気",
+        "type": "select",
+        "options": [
+          "未入力",
+          "好気",
+          "嫌気",
+          "CO₂",
+          "その他"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "duration",
+        "label": "培養時間（時間）",
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "maxLength": 120
+      },
+      {
+        "key": "volume",
+        "label": "接種量",
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "maxLength": 120
+      },
+      {
+        "key": "unit",
+        "label": "接種量単位",
+        "type": "select",
+        "options": [
+          "未入力",
+          "μL",
+          "mL",
+          "その他"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "dilution",
+        "label": "希釈倍率",
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "maxLength": 120
+      },
+      {
+        "key": "notes",
+        "label": "条件メモ",
+        "type": "textarea",
+        "maxLength": 2000
+      }
+    ]
+  },
+  "plate": {
+    "title": "画像・コロニー計数",
+    "fields": [
+      {
+        "key": "plateId",
+        "label": "画像／プレートID",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "cultureId",
+        "label": "対応する培養条件ID",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "capturedAt",
+        "label": "撮影日時",
+        "type": "datetime-local",
+        "maxLength": 120
+      },
+      {
+        "key": "analyzedAt",
+        "label": "解析日時（日本時間）",
+        "type": "datetime-local",
+        "maxLength": 120
+      },
+      {
+        "key": "aiUsed",
+        "label": "AI使用",
+        "type": "select",
+        "options": [
+          "未使用",
+          "使用"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "candidateCount",
+        "label": "自動検出候補数",
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "maxLength": 120
+      },
+      {
+        "key": "addedCount",
+        "label": "検査者が追加した数",
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "maxLength": 120
+      },
+      {
+        "key": "excludedCount",
+        "label": "検査者が除外した数",
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "maxLength": 120
+      },
+      {
+        "key": "confirmedCount",
+        "label": "確認後計数（検査者入力）",
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "maxLength": 120
+      },
+      {
+        "key": "reviewStatus",
+        "label": "検査者確認状況",
+        "type": "select",
+        "options": [
+          "未確認",
+          "確認済み"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "decision",
+        "label": "結果の扱い",
+        "type": "select",
+        "options": [
+          "保留",
+          "参考",
+          "再撮影"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "comment",
+        "label": "計数コメント",
+        "type": "textarea",
+        "maxLength": 2000
+      },
+      {
+        "key": "visibility",
+        "label": "プレート全体の視認性",
+        "type": "select",
+        "options": [
+          "未確認",
+          "良好",
+          "不十分"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "blur",
+        "label": "ぼけ・反射",
+        "type": "select",
+        "options": [
+          "未確認",
+          "なし",
+          "あり"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "merged",
+        "label": "重複／融合コロニー",
+        "type": "select",
+        "options": [
+          "未確認",
+          "なし",
+          "あり"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "artifacts",
+        "label": "異物／アーチファクト",
+        "type": "select",
+        "options": [
+          "未確認",
+          "なし",
+          "あり"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "difficult",
+        "label": "判定困難",
+        "type": "select",
+        "options": [
+          "未確認",
+          "なし",
+          "あり"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "model",
+        "label": "モデル名／バージョン",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "checkpoint",
+        "label": "チェックポイント識別子",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "confidence",
+        "label": "Confidence",
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "maxLength": 120
+      },
+      {
+        "key": "nms",
+        "label": "NMS IoU",
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "maxLength": 120
+      },
+      {
+        "key": "analysisSource",
+        "label": "計数情報の出所",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "inputSize",
+        "label": "推論画像サイズ",
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "maxLength": 120
+      },
+      {
+        "key": "maxDet",
+        "label": "最大検出数",
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "maxLength": 120
+      }
+    ]
+  },
+  "morphology": {
+    "title": "形態所見（人が入力）",
+    "fields": [
+      {
+        "key": "plateId",
+        "label": "対応する画像／プレートID",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "size",
+        "label": "大きさ",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "color",
+        "label": "色調",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "shape",
+        "label": "形状",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "edge",
+        "label": "辺縁",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "elevation",
+        "label": "隆起",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "surface",
+        "label": "表面性状",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "transparency",
+        "label": "透明度",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "hemolysis",
+        "label": "溶血性",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "mucoid",
+        "label": "粘液性",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "estimatedCount",
+        "label": "推定個数",
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "maxLength": 120
+      },
+      {
+        "key": "notes",
+        "label": "形態所見",
+        "type": "textarea",
+        "maxLength": 2000
+      }
+    ]
+  },
+  "findings": {
+    "title": "微生物検査所見（人が入力）",
+    "fields": [
+      {
+        "key": "gramStatus",
+        "label": "グラム染色の実施状況",
+        "type": "select",
+        "options": [
+          "未実施",
+          "結果待ち",
+          "判定不能",
+          "実施済み"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "gramResult",
+        "label": "グラム染色結果",
+        "type": "textarea",
+        "maxLength": 2000
+      },
+      {
+        "key": "identificationStatus",
+        "label": "菌種同定の実施状況",
+        "type": "select",
+        "options": [
+          "未実施",
+          "結果待ち",
+          "判定不能",
+          "実施済み"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "identificationResult",
+        "label": "菌種同定結果",
+        "type": "textarea",
+        "maxLength": 2000
+      },
+      {
+        "key": "identificationMethod",
+        "label": "同定法",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "susceptibilityStatus",
+        "label": "薬剤感受性試験の実施状況",
+        "type": "select",
+        "options": [
+          "未実施",
+          "結果待ち",
+          "判定不能",
+          "実施済み"
+        ],
+        "maxLength": 120
+      },
+      {
+        "key": "susceptibilityResult",
+        "label": "薬剤感受性試験結果",
+        "type": "textarea",
+        "maxLength": 2000
+      },
+      {
+        "key": "other",
+        "label": "その他所見",
+        "type": "textarea",
+        "maxLength": 2000
+      }
+    ]
+  },
+  "review": {
+    "title": "検査者確認・デモ承認",
+    "fields": [
+      {
+        "key": "author",
+        "label": "作成者",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "reviewer",
+        "label": "計数確認者",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "reviewedAt",
+        "label": "確認日時",
+        "type": "datetime-local",
+        "maxLength": 120
+      },
+      {
+        "key": "approver",
+        "label": "デモ承認者",
+        "type": "text",
+        "maxLength": 120
+      },
+      {
+        "key": "approvedAt",
+        "label": "デモ承認日時",
+        "type": "datetime-local",
+        "maxLength": 120
+      },
+      {
+        "key": "comment",
+        "label": "確認コメント",
+        "type": "textarea",
+        "maxLength": 2000
+      }
+    ]
+  }
+}

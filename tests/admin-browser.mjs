@@ -1,0 +1,42 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const origin = process.env.ADMIN_TEST_URL || 'http://127.0.0.1:3000';
+const browser = await chromium.launch({headless:true});
+try {
+  const page = await browser.newPage({viewport:{width:1100,height:900}});
+  const errors = [];
+  page.on('pageerror',e => errors.push(e.message));
+  const before = await (await page.request.get(origin + '/admin/model')).json();
+  await page.goto(origin + '/admin');
+  await page.getByRole('heading',{name:'ツール管理者',exact:true}).waitFor();
+  await page.waitForFunction(() => !document.querySelector('fieldset').disabled);
+  const submit = page.getByRole('button',{name:'検証してモデルを登録'});
+  assert.equal(await submit.isDisabled(),true);
+  await page.locator('#model').setInputFiles({name:'yolo11n_aug_v1.onnx',mimeType:'application/octet-stream',buffer:Buffer.from('invalid-onnx')});
+  assert.equal(await submit.isDisabled(),true);
+  await page.getByRole('checkbox').check();
+  await submit.click();
+  await page.getByRole('alert').waitFor();
+  assert.match(await page.getByRole('alert').textContent(),/ONNXモデルを読み込めません/);
+  const after = await (await page.request.get(origin + '/admin/model')).json();
+  assert.deepEqual(after,before);
+  const endpoint = origin + '/admin/model';
+  const headers = {origin,'content-type':'application/octet-stream','x-model-filename':'yolo11n_aug_v1.onnx','x-checkpoint-confirmed':'yes'};
+  assert.equal((await page.request.post(endpoint,{data:'bad'})).status(),403);
+  assert.equal((await page.request.post(endpoint,{headers:{...headers,'x-model-filename':'other.onnx'},data:'bad'})).status(),400);
+  assert.equal((await page.request.post(endpoint,{headers:{...headers,'x-checkpoint-confirmed':'no'},data:'bad'})).status(),400);
+  assert.equal((await page.request.post(endpoint,{headers,data:Buffer.alloc(0)})).status(),400);
+  assert.equal((await page.request.post(endpoint,{headers,data:Buffer.alloc(20*1024*1024+1)})).status(),413);
+  // UI success rendering only: no ONNX fixture is uploaded or installed.
+  await page.route('**/admin/model', route => route.fulfill({json:{status:'ready',size_bytes:1024,sha256:'a'.repeat(64),input_shape:[1,3,640,640],output_shape:[1,5,8400]}}));
+  await submit.click();
+  await page.getByRole('status').waitFor();
+  assert.match(await page.getByRole('status').textContent(),/モデルを登録しました/);
+  assert.equal(await page.getByRole('checkbox').isChecked(),false);
+  assert.equal(await submit.isDisabled(),true);
+  assert.equal(await page.locator('.hash').textContent(),'a'.repeat(64));
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),false);
+  assert.deepEqual(errors,[]);
+  console.log('PASS: admin UI, corrupt rejection/preservation, origin/name/confirmation/empty/size rejection, mocked success display, mobile width');
+} finally { await browser.close(); }

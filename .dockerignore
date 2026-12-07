@@ -1,0 +1,15 @@
+*
+!package.json
+!package-lock.json
+!requirements-web.txt
+!vite.config.js
+!jsconfig.json
+!src/
+!src/**
+!inference.py
+!model_management.py
+!quality_checks.py
+!report.py
+!web_bridge.py
+!clinical_report.py
+!model_admin.py
